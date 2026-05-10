@@ -11,6 +11,7 @@ import Footer from './components/Footer/Footer';
 const App = () => {
   return (
     <div>
+        <h2>Feature B Update</h2>  
       <Navbar />
       
       <div id="Main">
