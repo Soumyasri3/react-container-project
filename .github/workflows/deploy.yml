@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
 
@@ -25,17 +25,7 @@ jobs:
       - name: Build Project
         run: npm run build
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-files
-          path: build/
-
-      - name: Deploy to Windows Nginx
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.SSH_KEY }}
-          source: "build/*"
-          target: "${{ secrets.TARGET_DIR }}"
+      - name: Copy Build Files to Nginx Folder
+        run: |
+          xcopy /E /I /Y build C:\deploy\myapp
+        shell: cmd
